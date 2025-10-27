@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outubro Rosa - Prevenção e Conscientização</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f9 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-in;
+        }
+
+        nav {
+            background: #ff1493;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(255,105,180,0.9), rgba(255,20,147,0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff69b4" width="1200" height="600"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: white;
+            margin: 2rem auto;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 1200px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        section h2 {
+            color: #ff1493;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ff69b4;
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: #ff1493;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #fff0f6 0%, #ffe4f1 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #ff69b4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255,105,180,0.3);
+        }
+
+        .card h3 {
+            color: #ff1493;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .card li:before {
+            content: "💗";
+            position: absolute;
+            left: 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(255,20,147,0.3);
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(255,20,147,0.4);
+        }
+
+        .stats {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 2rem auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ff1493 0%, #c71585 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .ribbon {
+            font-size: 4rem;
+            text-align: center;
+            margin: 2rem 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .alert-box h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            border: 2px solid #0c5460;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-box h3 {
+            color: #0c5460;
+            margin-bottom: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            background: #fff0f6;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #ff69b4;
+        }
+
+        .timeline-item h4 {
+            color: #ff1493;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🎀 Outubro Rosa 🎀</h1>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#historia">História</a></li>
+            <li><a href="#prevencao">Prevenção</a></li>
+            <li><a href="#autoexame">Autoexame</a></li>
+            <li><a href="#sintomas">Sintomas</a></li>
+            <li><a href="#tratamento">Tratamento</a></li>
+            <li><a href="#fatores-risco">Fatores de Risco</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h2>Conscientização e Prevenção do Câncer de Mama</h2>
+            <p>O cuidado com a saúde começa com você. Juntas somos mais fortes!</p>
+        </div>
+    </div>
+
+    <div class="ribbon">🎀</div>
+
+    <section id="sobre">
+        <div class="container">
+            <h2>O que é Outubro Rosa?</h2>
+            <p>Outubro Rosa é uma campanha mundial de conscientização sobre o câncer de mama, realizada anualmente durante todo o mês de outubro. O objetivo principal é alertar as mulheres e a sociedade sobre a importância da prevenção e do diagnóstico precoce do câncer de mama e, mais recentemente, também do câncer de colo do útero.</p>
+            
+            <p>Esta campanha internacional busca promover o acesso aos serviços de diagnóstico e de tratamento, além de contribuir para a redução da mortalidade. O movimento começou nos Estados Unidos e se espalhou pelo mundo, salvando milhares de vidas através da conscientização.</p>
+
+            <p>Durante o mês de outubro, monumentos, prédios públicos e privados são iluminados com a cor rosa, e diversas ações educativas são realizadas em todo o mundo. A fita rosa, símbolo da campanha, representa a união na luta contra o câncer de mama.</p>
+            
+            <div class="stats">
+                <h3>Dados Importantes no Brasil</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">95%</span>
+                        <p>Taxa de cura quando detectado precocemente</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">66 mil</span>
+                        <p>Novos casos estimados por ano no Brasil</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1 em 8</span>
+                        <p>Mulheres podem desenvolver câncer de mama</p>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">29%</span>
+                        <p>Dos casos de câncer em mulheres</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia">
+        <div class="container">
+            <h2>História do Outubro Rosa</h2>
+            <p>A história do Outubro Rosa remonta ao início da década de 1990, quando o evento foi criado pela Fundação Susan G. Komen for the Cure durante uma corrida em Nova York para arrecadar fundos para a pesquisa do câncer de mama.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>1990 - O Início</h4>
+                    <p>A primeira Corrida pela Cura foi realizada em Nova York, distribuindo laços cor-de-rosa aos participantes. Este foi o início do símbolo que se tornaria mundialmente reconhecido.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>1997 - Expansão pelo Mundo</h4>
+                    <p>Cidades dos Estados Unidos começaram a promover ações voltadas ao câncer de mama no mês de outubro, e aos poucos o movimento ganhou o mundo.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>2002 - Outubro Rosa no Brasil</h4>
+                    <p>O movimento chegou ao Brasil com a iluminação do Obelisco do Ibirapuera em São Paulo. Desde então, a campanha só cresceu no país.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Atualmente</h4>
+                    <p>O Outubro Rosa é celebrado em todo o mundo, com milhares de ações de conscientização, exames gratuitos e eventos educativos que salvam vidas todos os anos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prevencao">
+        <div class="container">
+            <h2>Como Prevenir o Câncer de Mama</h2>
+            <p>Aproximadamente 30% dos casos de câncer de mama podem ser evitados com a adoção de hábitos saudáveis. A prevenção está diretamente ligada ao estilo de vida e à realização de exames periódicos.</p>
+
+            <div class="info-box">
+                <h3>💡 Você Sabia?</h3>
+                <p>Manter um peso saudável ao longo da vida é uma das formas mais eficazes de prevenir o câncer de mama, especialmente após a menopausa. O excesso de peso aumenta os níveis de estrogênio no corpo, o que pode estimular o crescimento de células cancerígenas.</p>
+            </div>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Hábitos Saudáveis</h3>
+                    <ul>
+                        <li>Manter peso corporal adequado (IMC entre 18,5 e 24,9)</li>
+                        <li>Praticar pelo menos 150 minutos de atividade física moderada por semana</li>
+                        <li>Alimentação rica em frutas, verduras, legumes e grãos integrais</li>
+                        <li>Evitar o consumo de bebidas alcoólicas (até uma dose por dia no máximo)</li>
+                        <li>Não fumar - o tabagismo aumenta o risco de vários tipos de câncer</li>
+                        <li>Reduzir o consumo de alimentos processados e ultraprocessados</li>
+                        <li>Controlar o estresse com técnicas de relaxamento</li>
+                        <li>Dormir de 7 a 9 horas por noite regularmente</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Exames Regulares</h3>
+                    <ul>
+                        <li>Mamografia anual a partir dos 40 anos (ou 35 para casos de risco)</li>
+                        <li>Consultas regulares ao ginecologista (pelo menos uma vez ao ano)</li>
+                        <li>Ultrassom mamário quando recomendado pelo médico</li>
+                        <li>Exame clínico das mamas durante consulta médica</li>
+                        <li>Ressonância magnética para casos específicos de alto risco</li>
+                        <li>Manter histórico médico familiar atualizado</li>
+                        <li>Realizar exames genéticos se houver histórico familiar importante</li>
+                        <li>Não ignorar sintomas ou alterações nas mamas</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Fatores de Proteção</h3>
+                    <ul>
+                        <li>Amamentação prolongada (reduz o risco em até 20%)</li>
+                        <li>Exercícios físicos regulares (caminhada, natação, dança)</li>
+                        <li>Alimentação equilibrada com antioxidantes naturais</li>
+                        <li>Evitar terapias hormonais prolongadas sem orientação médica</li>
+                        <li>Controle regular da pressão arterial e diabetes</li>
+                        <li>Manter relações sociais e emocionais saudáveis</li>
+                        <li>Exposição regular ao sol para vitamina D</li>
+                        <li>Hidratação adequada (2 a 3 litros de água por dia)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="autoexame">
+        <div class="container">
+            <h2>Autoexame das Mamas</h2>
+            <p>O autoexame das mamas é uma prática importante para que a mulher conheça seu próprio corpo e possa identificar alterações precocemente. Deve ser realizado mensalmente, de preferência 3 a 5 dias após o início da menstruação, quando as mamas estão menos inchadas e sensíveis.</p>
+
+            <p>Para mulheres que já não menstruam (menopausa), é recomendado escolher um dia fixo do mês para realizar o autoexame, como o primeiro dia de cada mês.</p>
+            
+            <div class="alert-box">
+                <h3>⚠️ Muito Importante!</h3>
+                <p>O autoexame NÃO substitui a mamografia e o exame clínico realizado por profissionais de saúde. Ele é um complemento que ajuda você a conhecer melhor seu corpo e identificar mudanças rapidamente. A mamografia pode detectar alterações antes mesmo que sejam palpáveis.</p>
+            </div>
+
+            <h3>Como Fazer o Autoexame</h3>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>1️⃣ No Chuveiro</h3>
+                    <p>Com as mãos ensaboadas ou com gel, deslize os dedos suavemente sobre toda a mama, fazendo movimentos circulares do centro para as extremidades. Apalpe também a região das axilas.</p>
+                    <p><strong>O que procurar:</strong> Nódulos, espessamentos ou qualquer alteração na textura da pele.</p>
+                </div>
+                <div class="card">
+                    <h3>2️⃣ Diante do Espelho</h3>
+                    <p>Observe suas mamas com os braços abaixados ao lado do corpo. Depois, levante os braços acima da cabeça. Observe o contorno, o tamanho e a forma de cada mama.</p>
+                    <p><strong>O que procurar:</strong> Alterações no contorno, retrações, inchaços, mudanças na pele ou no mamilo.</p>
+                </div>
+                <div class="card">
+                    <h3>3️⃣ Deitada</h3>
+                    <p>Deite-se e coloque um travesseiro sob o ombro direito. Com a mão esquerda, apalpe a mama direita fazendo movimentos circulares. Repita do outro lado. Pressione suavemente os mamilos e observe se há secreção.</p>
+                    <p><strong>O que procurar:</strong> Nódulos, áreas endurecidas ou qualquer secreção pelo mamilo.</p>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3>📋 Dicas Importantes</h3>
+                <ul style="list-style: disc; margin-left: 2rem;">
+                    <li>Use as polpas dos dedos (não as pontas) para sentir melhor</li>
+                    <li>Faça movimentos em círculos pequenos, aplicando pressões leve, média e firme</li>
+                    <li>Examine toda a área, desde a clavícula até o abdômen, e da axila até o centro do tórax</li>
+                    <li>Não se assuste se encontrar algo - a maioria dos nódulos NÃO é câncer</li>
+                    <li>Anote qualquer alteração e comunique ao seu médico</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="sintomas">
+        <div class="container">
+            <h2>Sinais e Sintomas do Câncer de Mama</h2>
+            <p>O câncer de mama pode apresentar diversos sinais e sintomas. É fundamental estar atenta a qualquer alteração nas mamas e procurar um médico imediatamente caso note alguma mudança. Quanto mais cedo for detectado, maiores as chances de cura.</p>
+
+            <p>É importante ressaltar que a presença de um ou mais destes sinais não significa necessariamente que você tem câncer. Muitas alterações nas mamas são benignas, mas apenas um médico pode fazer o diagnóstico correto.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>Alterações Físicas na Mama</h3>
+                    <ul>
+                        <li>Nódulo (caroço) fixo e geralmente indolor na mama ou axila</li>
+                        <li>Mudanças no tamanho ou forma da mama</li>
+                        <li>Pele da mama avermelhada, retraída ou com aspecto de casca de laranja</li>
+                        <li>Alterações na textura da pele da mama</li>
+                        <li>Endurecimento de parte ou de toda a mama</li>
+                        <li>Inchaço ou calor na mama</li>
+                        <li>Assimetria significativa entre as mamas (nova)</li>
+                        <li>Veias mais visíveis ou aumentadas em uma mama</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Alterações no Mamilo</h3>
+                    <ul>
+                        <li>Retração ou inversão do mamilo (mamilo voltado para dentro)</li>
+                        <li>Secreção espontânea de líquido pelo mamilo (especialmente se for sanguinolenta)</li>
+                        <li>Ferida ou eczema no mamilo ou aréola que não cicatriza</li>
+                        <li>Coceira frequente no mamilo ou aréola</li>
+                        <li>Descamação ou crostas no mamilo</li>
+                        <li>Mudança na coloração do mamilo ou aréola</li>
+                        <li>Dor persistente no mamilo</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Outras Manifestações</h3>
+                    <ul>
+                        <li>Nódulos palpáveis na região das axilas</li>
+                        <li>Inchaço em parte do braço (pode indicar comprometimento dos linfonodos)</li>
+                        <li>Dor persistente em uma parte da mama ou axila</li>
+                        <li>Irritação ou abaulamento de parte da mama</li>
+                        <li>Espessamento ou aparência de "nódulos" na mama</li>
+                        <li>Sensação de peso ou desconforto em uma das mamas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert-box" style="margin-top: 2rem;">
+                <h3>🚨 Quando Procurar o Médico Imediatamente</h3>
+                <p>Não espere! Procure um médico assim que notar qualquer alteração nas suas mamas. Lembre-se: a detecção precoce aumenta significativamente as chances de cura. Não tenha medo ou vergonha de buscar ajuda médica. Quanto antes for diagnosticado, mais simples e eficaz será o tratamento.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tratamento">
+        <div class="container">
+            <h2>Tratamentos Disponíveis</h2>
+            <p>O tratamento do câncer de mama depende do estágio da doença, do tipo de tumor e das características de cada paciente. A medicina moderna oferece diversas opções terapêuticas, muitas vezes utilizadas em combinação para melhores resultados.</p>
+
+            <p>É fundamental seguir rigorosamente as orientações da equipe médica e manter um acompanhamento regular durante e após o tratamento.</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Cirurgia</h3>
+                    <p>A cirurgia é o tratamento mais comum e pode ser:</p>
+                    <ul>
+                        <li><strong>Conservadora:</strong> Remove apenas o tumor e uma margem de tecido saudável ao redor (quadrantectomia ou setorectomia)</li>
+                        <li><strong>Mastectomia:</strong> Remoção total da mama, podendo ser seguida de reconstrução mamária</li>
+                        <li><strong>Linfonodos:</strong> Pode ser necessário remover linfonodos da axila para avaliação</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Radioterapia</h3>
+                    <p>Utiliza radiação para destruir células cancerígenas:</p>
+                    <ul>
+                        <li>Geralmente realizada após cirurgia conservadora</li>
+                        <li>Pode ser necessária após mastectomia em alguns casos</li>
+                        <li>Tratamento local que atinge área específica</li>
+                        <li>Sessões diárias por algumas semanas</li>
+                        <li>Ajuda a prevenir recidiva local do tumor</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Quimioterapia</h3>
+                    <p>Uso de medicamentos para destruir células cancerígenas:</p>
+                    <ul>
+                        <li>Pode ser feita antes da cirurgia (neoadjuvante) para reduzir tumor</li>
+                        <li>Ou após cirurgia (adjuvante) para eliminar células remanescentes</li>
+                        <li>Tratamento sistêmico que atinge todo o corpo</li>
+                        <li>Administrada em ciclos, geralmente via intravenosa</li>
+                        <li>Duração e medicamentos variam conforme o caso</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Hormonioterapia</h3>
+                    <p>Indicada para tumores hormônio-dependentes:</p>
+                    <ul>
+                        <li>Bloqueia a ação de hormônios que estimulam o crescimento do tumor</li>
+                        <li>Tratamento prolongado (geralmente 5 a 10 anos)</li>
+                        <li>Medicamentos como tamoxifeno e inibidores de aromatase</li>
+                        <li>Uso oral diário, geralmente bem tolerado</li>
+                        <li>Eficaz na prevenção de recidivas</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Terapia Alvo</h3>
+                    <p>Medicamentos que atacam características específicas das células cancerígenas:</p>
+                    <ul>
+                        <li>Trastuzumab para tumores HER2 positivo</li>
+                        <li>Menos efeitos colaterais que quimioterapia</li>
+                        <li>Pode ser combinada com outros tratamentos</li>
+                        <li>Atua especificamente nas células tumorais</li>
+                        <li>Aumenta significativamente a eficácia do tratamento</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Imunoterapia</h3>
+                    <p>Estimula o sistema imunológico a combater o câncer:</p>
+                    <ul>
+                        <li>Tratamento mais recente para alguns tipos de câncer de mama</li>
+                        <li>Indicada para tumores triplo-negativos em alguns casos</li>
+                        <li>Ajuda o corpo a reconhecer e destruir células cancerígenas</li>
+                        <li>Pode ser combinada com quimioterapia</li>
+                        <li>Representa avanço importante no tratamento</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3>💪 Apoio Durante o Tratamento</h3>
+                <p>O tratamento do câncer de mama é um processo que envolve não apenas aspectos físicos, mas também emocionais. É fundamental contar com apoio psicológico, nutricional e de grupos de apoio. Muitos hospitais e ONGs oferecem serviços gratuitos de suporte. Não hesite em pedir ajuda - você não está sozinha nessa jornada!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="fatores-risco">
+        <div class="container">
+            <h2>Fatores de Risco</h2>
+            <p>Conhecer os fatores de risco é importante para entender sua predisposição ao câncer de mama. No entanto, ter um ou mais fatores de risco não significa que você desenvolverá a doença. Muitas mulheres com fatores de risco nunca desenvolvem câncer, enquanto outras sem fatores conhecidos são diagnosticadas.</p>
+
+            <h3>Fatores de Risco Não Modificáveis</h3>
+            <p>São aqueles que não podemos controlar:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Idade e Gênero</h3>
+                    <ul>
+                        <li><strong>Idade:</strong> O risco aumenta com a idade, especialmente após os 50 anos</li>
+                        <li><strong>Ser mulher:</strong> Mulheres têm risco muito maior que homens (embora homens também possam desenvolver)</li>
+                        <li>Cerca de 4 em cada 5 casos ocorrem após os 50 anos</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Histórico Familiar</h3>
+                    <ul>
+                        <li>Ter mãe, irmã ou filha com câncer de mama aumenta o risco</li>
+                        <li>Risco ainda maior se o diagnóstico foi antes dos 50 anos</li>
+                        <li>Histórico de câncer de ovário na família também é relevante</li>
+                        <li>Múltiplos casos na família aumentam significativamente o risco</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Fatores Genéticos</h3>
+                    <ul>
+                        <li>Mutações nos genes BRCA1 e BRCA2 aumentam muito o risco</li>
+                        <li>Apenas 5-10% dos casos são hereditários</li>
+                        <li>Teste genético pode ser indicado para pessoas com histórico familiar importante</li>
+                        <li>Outras mutações genéticas também podem aumentar o risco</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Histórico Menstrual</h3>
+                    <ul>
+                        <li>Primeira menstruação antes dos 12 anos</li>
+                        <li>Menopausa tardia (após os 55 anos)</li>
+                        <li>Maior exposição aos hormônios estrogênio e progesterona</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Densidade Mamária</h3>
+                    <ul>
+                        <li>Mamas densas têm mais tecido glandular e menos gordura</li>
+                        <li>Dificulta a detecção em mamografias</li>
+                        <li>Aumenta o risco de desenvolvimento do câncer</li>
+                        <li>Identificada através de exames de imagem</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Histórico Pessoal</h3>
+                    <ul>
+                        <li>Ter tido câncer de mama anteriormente</li>
+                        <li>Doenças mamárias benignas prévias</li>
+                        <li>Exposição à radiação no tórax durante a infância ou adolescência</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 3rem;">Fatores de Risco Modificáveis</h3>
+            <p>São aqueles que podemos controlar através de mudanças no estilo de vida:</p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Sobrepeso e Obesidade</h3>
+                    <ul>
+                        <li>Principalmente após a menopausa</li>
+                        <li>Tecido adiposo produz estrogênio</li>
+                        <li>Manter peso saudável reduz significativamente o risco</li>
+                        <li>IMC acima de 30 aumenta consideravelmente o risco</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Sedentarismo</h3>
+                    <ul>
+                        <li>Falta de atividade física regular</li>
+                        <li>Exercícios reduzem níveis hormonais e inflamação</li>
+                        <li>150 minutos semanais de atividade moderada são recomendados</li>
+                        <li>Qualquer movimento é melhor que nenhum</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Consumo de Álcool</h3>
+                    <ul>
+                        <li>Qualquer quantidade de álcool aumenta o risco</li>
+                        <li>Risco aumenta proporcionalmente ao consumo</li>
+                        <li>Evitar ou limitar a uma dose por dia no máximo</li>
+                        <li>Álcool aumenta níveis de estrogênio no sangue</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Tabagismo</h3>
+                    <ul>
+                        <li>Fumar aumenta o risco de diversos tipos de câncer</li>
+                        <li>Fumantes passivas também têm risco aumentado</li>
+                        <li>Parar de fumar em qualquer idade traz benefícios</li>
+                        <li>Risco diminui gradualmente após parar</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Histórico Reprodutivo</h3>
+                    <ul>
+                        <li>Não ter filhos ou ter o primeiro filho após os 30 anos</li>
+                        <li>Não amamentar</li>
+                        <li>Uso prolongado de contraceptivos orais (risco pequeno)</li>
+                        <li>Terapia de reposição hormonal por tempo prolongado</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Alimentação</h3>
+                    <ul>
+                        <li>Dieta rica em gorduras saturadas</li>
+                        <li>Baixo consumo de frutas e vegetais</li>
+                        <li>Excesso de alimentos ultraprocessados</li>
+                        <li>Deficiência de vitamina D</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert-box" style="margin-top: 2rem;">
+                <h3>🔍 Importante Lembrar</h3>
+                <p>Ter fatores de risco não significa que você terá câncer de mama! Significa apenas que suas chances são maiores que a média. Por outro lado, muitas mulheres diagnosticadas com câncer de mama não apresentam fatores de risco identificáveis. Por isso, a prevenção e os exames regulares são importantes para TODAS as mulheres.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="recursos">
+        <div class="container">
+            <h2>Recursos e Apoio</h2>
+            <p>Você não está sozinha nessa jornada. Existem diversos recursos disponíveis para prevenção, diagnóstico, tratamento e apoio emocional:</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>🏥 Sistema Único de Saúde (SUS)</h3>
+                    <ul>
+                        <li>Mamografia gratuita para mulheres a partir de 40 anos</li>
+                        <li>Tratamento completo sem custo</li>
+                        <li>Medicamentos oncológicos gratuitos</li>
+                        <li>Cirurgias e reconstrução mamária</li>
+                        <li>Acompanhamento multidisciplinar</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🏢 Unidades Básicas de Saúde (UBS)</h3>
+                    <ul>
+                        <li>Porta de entrada do sistema de saúde</li>
+                        <li>Exame clínico das mamas</li>
+                        <li>Solicitação de mamografia</li>
+                        <li>Encaminhamento para especialistas</li>
+                        <li>Acompanhamento preventivo</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🎗️ INCA (Instituto Nacional de Câncer)</h3>
+                    <ul>
+                        <li>Referência nacional em tratamento oncológico</li>
+                        <li>Pesquisa e desenvolvimento</li>
+                        <li>Informações confiáveis sobre prevenção</li>
+                        <li>Dados e estatísticas atualizadas</li>
+                        <li>Materiais educativos gratuitos</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>💝 ONGs e Grupos de Apoio</h3>
+                    <ul>
+                        <li><strong>FEMAMA:</strong> Federação Brasileira de Instituições Filantrópicas de Apoio à Saúde da Mama</li>
+                        <li><strong>IBCC:</strong> Instituto Brasileiro de Controle do Câncer</li>
+                        <li><strong>Recomeçar:</strong> Associação de mulheres mastectomizadas</li>
+                        <li>Grupos locais em hospitais e comunidades</li>
+                        <li>Apoio psicológico e emocional gratuito</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>📱 Recursos Online</h3>
+                    <ul>
+                        <li>Aplicativos para acompanhamento de exames</li>
+                        <li>Grupos de apoio em redes sociais</li>
+                        <li>Telemedicina para orientações</li>
+                        <li>Vídeos educativos sobre prevenção</li>
+                        <li>Fóruns e comunidades de pacientes</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>🤝 Direitos das Pacientes</h3>
+                    <ul>
+                        <li>Lei dos 60 dias para início do tratamento pelo SUS</li>
+                        <li>Saque do FGTS</li>
+                        <li>Isenção de Imposto de Renda</li>
+                        <li>Transporte gratuito para tratamento</li>
+                        <li>Reconstrução mamária imediata ou posterior</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; padding: 2rem; background: linear-gradient(135deg, #fff0f6 0%, #ffe4f1 100%); border-radius: 10px; margin-top: 3rem;">
+                <h3 style="color: #ff1493; margin-bottom: 1rem;">📚 Saiba Mais</h3>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Para mais informações completas e atualizadas sobre prevenção, diagnóstico e tratamento do câncer de mama:</p>
+                <a href="https://www.inca.gov.br/tipos-de-cancer/cancer-de-mama" target="_blank" class="btn">
+                    Visite o Site Oficial do INCA
+                </a>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #666;">Instituto Nacional de Câncer - Ministério da Saúde</p>
+            </div>
+
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3>📞 Precisa de Ajuda Urgente?</h3>
+                <p><strong>Disque Saúde 136:</strong> Serviço gratuito do Ministério da Saúde para tirar dúvidas sobre saúde e localizar serviços próximos a você.</p>
+                <p style="margin-top: 1rem;"><strong>Em caso de urgência:</strong> Procure imediatamente uma Unidade de Pronto Atendimento (UPA) ou hospital mais próximo.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">💗 Cuide-se! A prevenção salva vidas 💗</p>
+            <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">Faça o autoexame mensalmente</p>
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Realize a mamografia anualmente após os 40 anos</p>
+            <p>&copy; 2024 Outubro Rosa - Campanha de Conscientização sobre o Câncer de Mama</p>
+            <p style="margin-top: 1rem;">Compartilhe esta informação e ajude a salvar vidas!</p>
+            <p style="margin-top: 1.5rem; font-size: 0.9rem;">Informações baseadas em dados do INCA e Ministério da Saúde do Brasil</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para links de navegação
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Animação nos cards ao passar o mouse
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Contador animado para as estatísticas
+        const animateNumbers = () => {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                stat.style.opacity = '0';
+                setTimeout(() => {
+                    stat.style.transition = 'opacity 1s ease-in';
+                    stat.style.opacity = '1';
+                }, 200);
+            });
+        };
+
+        // Observer para animação quando a seção de stats aparecer
+        const statsSection = document.querySelector('.stats');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        if (statsSection) {
+            observer.observe(statsSection);
+        }
+
+        // Botão de voltar ao topo
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                if (!document.querySelector('.back-to-top')) {
+                    const btn = document.createElement('button');
+                    btn.className = 'back-to-top';
+                    btn.innerHTML = '↑';
+                    btn.style.cssText = `
+                        position: fixed;
+                        bottom: 20px;
+                        right: 20px;
+                        background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+                        color: white;
+                        border: none;
+                        width: 50px;
+                        height: 50px;
+                        border-radius: 50%;
+                        font-size: 24px;
+                        cursor: pointer;
+                        box-shadow: 0 4px 8px rgba(255,20,147,0.3);
+                        z-index: 1000;
+                        transition: all 0.3s ease;
+                    `;
+                    btn.addEventListener('click', () => {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                    btn.addEventListener('mouseenter', () => {
+                        btn.style.transform = 'scale(1.1)';
+                    });
+                    btn.addEventListener('mouseleave', () => {
+                        btn.style.transform = 'scale(1)';
+                    });
+                    document.body.appendChild(btn);
+                }
+            } else {
+                const btn = document.querySelector('.back-to-top');
+                if (btn) btn.remove();
+            }
+        });
+
+        // Destacar link ativo no menu ao rolar a página
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.background = '';
+                if (link.getAttribute('href') === '#' + current) {
+                    link.style.background = 'rgba(255,255,255,0.2)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
